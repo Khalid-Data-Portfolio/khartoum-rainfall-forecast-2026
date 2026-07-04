@@ -1,0 +1,22 @@
+Khartoum rainfall forecast summary
+=================================
+
+Location: Khartoum, Sudan
+Coordinates: 15.5007, 32.5599
+Data source: Open-Meteo Archive API
+Historical window: June 1 to December 31 for 2023, 2024, 2025
+Forecast window: June 1 to December 31, 2026
+
+Historical Jun-Dec rainfall totals:
+{"2023": 13.1, "2024": 111.4, "2025": 74.0}
+
+Forecast Jun-Dec 2026 rainfall:
+- Expected total: 84.2 mm
+- Conservative range: 6.9 to 190.0 mm
+- Peak expected month: August (58.1 mm)
+
+Model note:
+This is a small-data seasonal baseline. It uses only 2023-2025 daily rainfall
+for the same calendar window, blending same-day historical averages with a
+light year-to-year trend. Treat results as approximate, not as an official
+meteorological forecast.

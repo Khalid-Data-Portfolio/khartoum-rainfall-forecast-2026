@@ -1,0 +1,26 @@
+Khartoum weekly weather forecast summary
+=======================================
+
+Location: Khartoum, Sudan
+Coordinates: 15.5007, 32.5599
+Data source: Open-Meteo Archive API
+Historical window: June 1 to December 31 for 2016-2025
+Forecast window: June 1 to December 31, 2026
+
+Historical Jun-Dec rainfall totals by year:
+{"2016": 23.8, "2017": 33.7, "2018": 37.2, "2019": 105.3, "2020": 91.3, "2021": 24.6, "2022": 71.4, "2023": 13.1, "2024": 111.4, "2025": 74.0}
+
+Forecast Jun-Dec 2026:
+- Expected rainfall total: 59.3 mm
+- Uncertainty range: 4.3 to 155.3 mm
+- Rainiest expected week: Week 13 (Aug 24-Aug 30) (9.0 mm)
+- Rainiest expected month: August (33.0 mm)
+
+Backtest-selected models:
+[{"target": "rain_total_mm", "best_model": "huber", "best_backtest_mae": 2.285772243500528}, {"target": "rain_days", "best_model": "climatology", "best_backtest_mae": 0.6973246287762417}, {"target": "temp_mean_c", "best_model": "climatology", "best_backtest_mae": 1.3009883799910134}, {"target": "temp_max_mean_c", "best_model": "climatology", "best_backtest_mae": 1.4183971676228093}, {"target": "temp_min_mean_c", "best_model": "climatology", "best_backtest_mae": 1.1628682586705956}, {"target": "wind_speed_max_kmh", "best_model": "gradient_boosting", "best_backtest_mae": 3.7696233077806727}, {"target": "wind_gust_max_kmh", "best_model": "huber", "best_backtest_mae": 4.343307691092347}, {"target": "solar_radiation_mean_mj_m2", "best_model": "gradient_boosting", "best_backtest_mae": 0.8635579374001503}, {"target": "evapotranspiration_sum_mm", "best_model": "climatology", "best_backtest_mae": 5.221982883475972}]
+
+Model note:
+This is a 10-year statistical seasonal forecast, not an official operational
+meteorological forecast. It combines climatology, robust linear models, and
+tree-based regressors, then weights them by historical backtest error.
+Weekly outputs are more defensible than exact daily weather many months ahead.

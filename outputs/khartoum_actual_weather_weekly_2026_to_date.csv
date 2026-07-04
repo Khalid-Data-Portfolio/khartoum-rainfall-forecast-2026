@@ -1,0 +1,3 @@
+week_index,actual_week_start,actual_week_end,actual_days_available,actual_rain_total_mm,actual_rain_days,actual_temp_mean_c,actual_temp_max_mean_c,actual_temp_min_mean_c,actual_wind_speed_max_kmh,actual_wind_gust_max_kmh
+1,2026-06-01,2026-06-07,7,0.0,0,36.91428571428571,42.55714285714286,30.599999999999998,21.2,47.2
+2,2026-06-08,2026-06-13,6,0.5,1,37.583333333333336,43.333333333333336,31.333333333333332,14.7,36.0

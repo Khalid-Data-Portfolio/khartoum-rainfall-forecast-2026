@@ -1,0 +1,309 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f5ef;
+  --panel: #ffffff;
+  --ink: #17201b;
+  --muted: #667067;
+  --line: #d9ded6;
+  --rain: #2077b4;
+  --rain-strong: #0e4f86;
+  --heat: #c84c31;
+  --green: #387a55;
+  --gold: #c2932e;
+  --shadow: 0 18px 50px rgba(38, 50, 40, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, rgba(32, 119, 180, 0.12), transparent 300px),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.shell {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 42px;
+}
+
+.top-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.top-nav a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  padding: 0 14px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.top-nav a.active {
+  background: var(--rain-strong);
+  border-color: var(--rain-strong);
+  color: #fff;
+}
+
+.hero {
+  min-height: 280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  align-items: end;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.48)),
+    url("../outputs/khartoum_weekly_weather_forecast_2026.png") center/cover;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--rain-strong);
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: 14px;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.hero-copy {
+  max-width: 680px;
+  margin-bottom: 0;
+  color: #334138;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.hero-panel,
+.kpi,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.hero-panel {
+  padding: 20px;
+}
+
+.hero-panel span,
+.kpi span,
+.kpi small,
+.panel p,
+.note {
+  color: var(--muted);
+}
+
+.status-box {
+  border-right: 4px solid var(--gold);
+  background: #fff9e8;
+  padding: 14px 16px;
+  border-radius: 6px;
+  color: #644808;
+  line-height: 1.8;
+}
+
+.hero-panel strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 24px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.kpi {
+  padding: 18px;
+}
+
+.kpi strong {
+  display: block;
+  margin: 8px 0 4px;
+  color: var(--rain-strong);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.8fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  padding: 20px;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.chart-panel canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.monthly-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.month-row {
+  display: grid;
+  grid-template-columns: 86px 1fr 70px;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e8ece5;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rain), var(--green));
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+select {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 12px;
+  font: inherit;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 920px;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+th {
+  color: #445046;
+  font-size: 13px;
+}
+
+td {
+  font-size: 14px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf7f1;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.badge.rainy {
+  background: #eaf4ff;
+  color: var(--rain-strong);
+}
+
+.badge.dry {
+  background: #fff7e3;
+  color: #8a650f;
+}
+
+.insights {
+  margin: 0;
+  padding: 0 18px 0 0;
+  line-height: 1.9;
+}
+
+.note {
+  margin-bottom: 0;
+  line-height: 1.9;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .layout,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+
+  .panel-head {
+    display: block;
+  }
+
+  .controls {
+    margin-top: 12px;
+  }
+}

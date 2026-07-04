@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>قياس دقة نموذج طقس الخرطوم</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav" aria-label="روابط الداشبورد">
+        <a href="index.html">التوقع</a>
+        <a href="accuracy.html" class="active">قياس الدقة</a>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">مقارنة التوقع بالواقع</p>
+          <h1>قياس دقة نموذج طقس الخرطوم حسب الطقس الفعلي</h1>
+          <p class="hero-copy">
+            هذه الصفحة تقارن توقعات النموذج الأسبوعية مع بيانات الطقس التي حدثت فعلاً والمتاحة حتى آخر يوم منشور.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <span>آخر تحديث فعلي</span>
+          <strong id="actualLastDate">--</strong>
+          <small>يتم تحديثه من Open-Meteo</small>
+        </div>
+      </section>
+
+      <section id="noActualData" class="panel status-box" hidden>
+        لا توجد بيانات فعلية متاحة بعد للمقارنة. شغّل السكربت `scripts/build_actual_accuracy.py` بعد توفر أيام فعلية من موسم 2026.
+      </section>
+
+      <section class="kpi-grid" aria-label="ملخص الدقة">
+        <article class="kpi">
+          <span>دقة النموذج العامة</span>
+          <strong id="overallAccuracy">--</strong>
+          <small>مطر + حرارة + حدوث المطر</small>
+        </article>
+        <article class="kpi">
+          <span>خطأ المطر المتوسط</span>
+          <strong id="rainMae">--</strong>
+          <small>MAE أسبوعي</small>
+        </article>
+        <article class="kpi">
+          <span>خطأ الحرارة المتوسط</span>
+          <strong id="tempMae">--</strong>
+          <small>MAE أسبوعي</small>
+        </article>
+        <article class="kpi">
+          <span>دقة حدوث المطر</span>
+          <strong id="rainEventAccuracy">--</strong>
+          <small>هل حدث مطر أم لا؟</small>
+        </article>
+      </section>
+
+      <section class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <h2>المطر المتوقع مقابل المطر الفعلي</h2>
+            <p>الأزرق هو التوقع، والأخضر هو المطر الذي حدث فعلاً للأيام المتاحة.</p>
+          </div>
+        </div>
+        <canvas id="accuracyChart" width="1100" height="420" aria-label="رسم مقارنة المطر المتوقع والفعلي"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>جدول المقارنة الأسبوعية</h2>
+            <p>الأسابيع غير المكتملة تُحسب بحذر لأنها لا تحتوي كل أيام الأسبوع بعد.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الأسبوع</th>
+                <th>الفترة</th>
+                <th>أيام فعلية</th>
+                <th>مطر متوقع</th>
+                <th>مطر فعلي</th>
+                <th>خطأ المطر</th>
+                <th>حرارة متوقعة</th>
+                <th>حرارة فعلية</th>
+                <th>الدقة</th>
+              </tr>
+            </thead>
+            <tbody id="accuracyTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="layout">
+        <article class="panel">
+          <h2>كيف تُحسب الدقة؟</h2>
+          <p class="note">
+            نقارن كل أسبوع مكتمل بين المطر المتوقع والمطر الفعلي، ثم نحسب متوسط الخطأ. الدقة العامة تجمع بين دقة كمية المطر، ودقة الحرارة، وهل توقع النموذج حدوث مطر في الأسبوع أم لا.
+          </p>
+        </article>
+        <article class="panel">
+          <h2>تنبيه مهم</h2>
+          <p class="note">
+            بيانات اليوم الحالي قد لا تكون نهائية في المصادر المفتوحة. لذلك الأفضل الاعتماد على آخر أسبوع مكتمل عند الحكم على النموذج.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="accuracy.js"></script>
+  </body>
+</html>

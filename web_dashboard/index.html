@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>داشبورد توقع طقس الخرطوم 2026</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav" aria-label="روابط الداشبورد">
+        <a href="index.html" class="active">التوقع</a>
+        <a href="accuracy.html">قياس الدقة</a>
+      </nav>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">نموذج موسمي إحصائي</p>
+          <h1>داشبورد توقع طقس الخرطوم من يونيو إلى ديسمبر 2026</h1>
+          <p class="hero-copy">
+            توقع أسبوعي مبني على بيانات 10 سنوات لنفس الفترة، يشمل المطر والحرارة والرياح واحتمال أيام المطر.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <span>مصدر البيانات</span>
+          <strong>Open-Meteo Archive</strong>
+          <small>2016-2025</small>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="ملخص التوقع">
+        <article class="kpi">
+          <span>إجمالي المطر المتوقع</span>
+          <strong id="totalRain">--</strong>
+          <small>يونيو إلى ديسمبر</small>
+        </article>
+        <article class="kpi">
+          <span>أعلى شهر مطرًا</span>
+          <strong id="peakMonth">--</strong>
+          <small id="peakMonthRain">--</small>
+        </article>
+        <article class="kpi">
+          <span>أعلى أسبوع مطرًا</span>
+          <strong id="peakWeek">--</strong>
+          <small id="peakWeekRain">--</small>
+        </article>
+        <article class="kpi">
+          <span>متوسط الحرارة</span>
+          <strong id="avgTemp">--</strong>
+          <small>متوسط الفترة</small>
+        </article>
+      </section>
+
+      <section class="layout">
+        <article class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <h2>المطر المتوقع أسبوعيًا</h2>
+              <p>الأعمدة تمثل كمية المطر المتوقعة لكل أسبوع، والخط يمثل الحرارة المتوسطة.</p>
+            </div>
+          </div>
+          <canvas id="weeklyChart" width="1100" height="420" aria-label="رسم توقع المطر الأسبوعي"></canvas>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>التوقع الشهري</h2>
+              <p>أغسطس هو قلب الموسم المطري المتوقع.</p>
+            </div>
+          </div>
+          <div id="monthlyBars" class="monthly-bars"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head table-head">
+          <div>
+            <h2>التوقع الأسبوعي التفصيلي</h2>
+            <p>من الأسبوع الأول في يونيو حتى آخر أسبوع في ديسمبر.</p>
+          </div>
+          <div class="controls">
+            <select id="monthFilter" aria-label="فلترة حسب الشهر">
+              <option value="all">كل الشهور</option>
+            </select>
+            <select id="rainFilter" aria-label="فلترة حسب مستوى المطر">
+              <option value="all">كل المستويات</option>
+              <option value="dry">جاف غالبًا</option>
+              <option value="moderate">مطر متوسط</option>
+              <option value="high">أعلى أسابيع مطرًا</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الأسبوع</th>
+                <th>الفترة</th>
+                <th>الوصف</th>
+                <th>المطر</th>
+                <th>احتمال المطر</th>
+                <th>الحرارة</th>
+                <th>العظمى</th>
+                <th>الرياح</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="layout">
+        <article class="panel">
+          <h2>قراءة سريعة</h2>
+          <ul id="insights" class="insights"></ul>
+        </article>
+        <article class="panel">
+          <h2>ملاحظة الدقة</h2>
+          <p class="note">
+            هذا توقع موسمي إحصائي وليس نشرة أرصاد رسمية. التوقع الأسبوعي للفترة البعيدة أكثر واقعية من ادعاء معرفة الطقس اليومي بدقة عالية بعد عدة أشهر.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
